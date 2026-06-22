@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideal Man - Psychological Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <span class="progress-text" id="progressText">Step 1 of 5</span>
+        </div>
+
+        <!-- PAGE 1: Design Your Ideal Man -->
+        <div id="page1" class="page active">
+            <div class="header">
+                <h1>✨ Design Your Ideal Man ✨</h1>
+                <p class="subtitle">Rate the qualities that matter to you</p>
+            </div>
+
+            <div class="form-group">
+                <label for="girlName">Your Name</label>
+                <input type="text" id="girlName" placeholder="Enter your name" required>
+            </div>
+
+            <div class="sliders-container" id="slidersContainer"></div>
+
+            <div class="score-display">
+                <h3>Total Points Awarded: <span id="totalScore">0</span></h3>
+            </div>
+
+            <button class="btn-primary" onclick="goToPage2()">Continue →</button>
+        </div>
+
+        <!-- PAGE 2: Budget Challenge -->
+        <div id="page2" class="page">
+            <div class="header">
+                <h1>💰 Budget Challenge</h1>
+                <p class="subtitle">Choose wisely. You can't have everything.</p>
+            </div>
+
+            <div class="budget-info">
+                <p id="budgetText"></p>
+            </div>
+
+            <div class="budget-choices" id="budgetChoices"></div>
+
+            <div class="budget-display">
+                <h3>Remaining Budget: <span id="remainingBudget">0</span> points</h3>
+            </div>
+
+            <button class="btn-primary" onclick="goToPage3()">Continue →</button>
+        </div>
+
+        <!-- PAGE 3: Lucky Winner -->
+        <div id="page3" class="page">
+            <div class="header">
+                <h1>🎉 Congratulations, Lucky Winner</h1>
+            </div>
+
+            <div class="lucky-winner-message">
+                <p>Due to an administrative oversight in your favor...</p>
+                <p class="highlight">Your budget has just been <strong>DOUBLED</strong>! 🎊</p>
+                <p id="doubledBudgetText"></p>
+            </div>
+
+            <div class="lucky-choices" id="luckyChoices"></div>
+
+            <div class="lucky-budget-display">
+                <h3>Remaining Doubled Budget: <span id="luckyRemaining">0</span> points</h3>
+            </div>
+
+            <button class="btn-primary" onclick="goToPage4()">Continue →</button>
+        </div>
+
+        <!-- PAGE 4: Personal Questions -->
+        <div id="page4" class="page">
+            <div class="header">
+                <h1>📋 Tell Us About Yourself</h1>
+                <p class="subtitle">This was never a test. It was simply an attempt to understand what matters to you.</p>
+            </div>
+
+            <div class="questions-container">
+                <div class="form-group">
+                    <label for="coffee">☕ Your Favorite Coffee</label>
+                    <input type="text" id="coffee" placeholder="e.g., Cappuccino, Espresso..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="flower">🌹 Your Favorite Flower</label>
+                    <input type="text" id="flower" placeholder="e.g., Rose, Tulip..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dessert">🍰 Your Favorite Dessert</label>
+                    <input type="text" id="dessert" placeholder="e.g., Cheesecake, Brownie..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="greenFlag">😭 Why are you not talking to me!?</label>
+                    <input type="text" id="greenFlag" placeholder="...." required>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="goToPage5()">Continue →</button>
+        </div>
+
+        <!-- PAGE 5: Application Approved -->
+        <div id="page5" class="page">
+            <div class="loading-container" id="loadingContainer">
+                <div class="spinner"></div>
+                <p>Reviewing application...</p>
+                <p>Cross-referencing preferences...</p>
+                <p>Running compatibility analysis...</p>
+            </div>
+
+            <div class="approval-container" id="approvalContainer" style="display: none;">
+                <div class="approval-badge">
+                    <h1>✅ Application Approved</h1>
+                </div>
+
+                <div class="approval-message">
+                    <p class="big-text">Congratulations.</p>
+                    <p class="medium-text">A candidate matching your stated preferences has been identified.</p>
+                    <p class="small-text">While results cannot be guaranteed, preliminary findings suggest unusually promising odds.</p>
+                </div>
+
+                <div class="compatibility-report">
+                    <h3>Compatibility Report</h3>
+                    <div class="stat">
+                        <span>Good conversation probability:</span>
+                        <span class="percentage">98%</span>
+                    </div>
+                    <div class="stat">
+                        <span>Mutual teasing probability:</span>
+                        <span class="percentage">96%</span>
+                    </div>
+                    <div class="stat">
+                        <span>Comfortable silence probability:</span>
+                        <span class="percentage">92%</span>
+                    </div>
+                    <div class="stat">
+                        <span>Coffee date probability:</span>
+                        <span class="percentage">Under review ☕</span>
+                    </div>
+                </div>
+
+                <p class="mystery-text">Further communication will occur through unofficial channels.</p>
+            </div>
+        </div>
+    </div>
+
+  <script type="module" src="firebase-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
